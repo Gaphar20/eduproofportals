@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Certificates collection
+    // Public read is required for the public verification portal
+    // Authenticated users (institution admins) can create and update certificates
+    match /certificates/{certId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // Institutions collection
+    // Public read is allowed so public verifiers can see issuer metadata
+    // Authenticated users can modify institution records
+    match /institutions/{instId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Users collection
+    // Users can read/write their own account record
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "EduProof Portal",
+  "description": "Verify Education. Trust Achievement. Digital certificate issuance and public verification platform powered by Ethereum blockchain.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

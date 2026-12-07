@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Cryptographically verifiable academic credentials",
+      "type": "object",
+      "properties": {
+        "certificateId": { "type": "string", "description": "Unique identifier e.g. EDU-2026-001" },
+        "studentName": { "type": "string", "description": "Full name of recipient student" },
+        "studentEmail": { "type": "string", "description": "Student email" },
+        "course": { "type": "string", "description": "Course or degree program" },
+        "institution": { "type": "string", "description": "Issuing institution name" },
+        "completionDate": { "type": "string", "description": "Date of completion" },
+        "description": { "type": "string", "description": "Curriculum achievements or competencies" },
+        "issueDate": { "type": "string", "description": "ISO date string YYYY-MM-DD" },
+        "formattedDate": { "type": "string", "description": "Human readable date e.g. August 26, 2026" },
+        "grade": { "type": "string", "description": "Honour or distinction" },
+        "status": { "type": "string", "description": "Status e.g. Pending Blockchain Registration, VALID, REVOKED" },
+        "certificateHash": { "type": "string", "description": "Cryptographic SHA-256 digest" },
+        "blockchainNetwork": { "type": "string", "description": "Ethereum Sepolia or target testnet" },
+        "blockchainTransaction": { "type": "string", "description": "Tx hash or Pending" },
+        "issuerWallet": { "type": "string", "description": "Institutional wallet address" },
+        "fileUrl": { "type": "string", "description": "Optional stored certificate file download URL" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" },
+        "createdBy": { "type": "string", "description": "User UID of issuer admin" }
+      },
+      "required": ["certificateId", "studentName", "course", "institution", "issueDate", "status"]
+    },
+    "Institution": {
+      "title": "Institution",
+      "description": "Verified academic and educational credential issuers",
+      "type": "object",
+      "properties": {
+        "institutionName": { "type": "string", "description": "Official name" },
+        "institutionEmail": { "type": "string", "description": "Official contact email" },
+        "institutionId": { "type": "string", "description": "Identifier e.g. INST-WEB3B-2024" },
+        "logoUrl": { "type": "string", "description": "Institution badge/logo" },
+        "walletAddress": { "type": "string", "description": "Issuer Ethereum wallet" },
+        "website": { "type": "string", "description": "Official website" },
+        "accreditation": { "type": "string", "description": "Accreditation consortiums" },
+        "verifiedSince": { "type": "string", "description": "Verification date" },
+        "authorizedSigners": { "type": "number", "description": "Number of multi-sig signers" },
+        "activePrograms": { "type": "number", "description": "Active curricula count" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["institutionName", "institutionEmail", "walletAddress"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Institution administrator and staff accounts",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "Full name" },
+        "institutionId": { "type": "string", "description": "Associated institution ID" },
+        "role": { "type": "string", "description": "admin or staff" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "certificates": {
+      "entity": "Certificate",
+      "description": "Collection of issued academic credentials"
+    },
+    "institutions": {
+      "entity": "Institution",
+      "description": "Collection of verified institutions"
+    },
+    "users": {
+      "entity": "User",
+      "description": "Collection of administrator user records"
+    }
+  }
+}
